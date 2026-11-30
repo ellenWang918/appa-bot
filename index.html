@@ -269,7 +269,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       .stage[data-motion-ready][data-animation="default"] .open-eye { animation-name: blink-aperture; }
       .stage[data-motion-ready][data-animation="default"] .closed-eye { animation-name: blink-line; animation-timing-function: linear; }
-      .stage[data-motion-ready][data-animation="default"] .solid-pupil { animation-name: blink-pupil-settle; animation-timing-function: ease-out; }
+      .stage[data-motion-ready][data-animation="default"] .solid-pupil { animation-name: default-pupil; animation-timing-function: linear; }
       .stage[data-motion-ready][data-animation="thinking"] .eye { animation-name: thinking-tilt; animation-timing-function: step-end; }
       .stage[data-motion-ready][data-animation="thinking"] .solid-pupil { animation-name: thinking-pupil; animation-timing-function: step-end; }
       .stage[data-motion-ready]:is([data-animation="confused"], [data-animation="curious"]) .cloud-body {
@@ -531,11 +531,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         [153.6, "opacity: 0;"],
         [motionDuration, "opacity: 0;"],
       ]),
-      blinkKeyframes("blink-pupil-settle", [
+      blinkKeyframes("default-pupil", [
         [0, "transform: translate(0, 0);"],
         [90, "transform: translate(0, 0);"],
-        [140, "transform: translate(-8px, 2px);"],
-        [240, "transform: translate(0, 0);"],
+        [140, "transform: translate(-8px, 2px); animation-timing-function: ease-out;"],
+        // Stay at rest until the aperture has fully reopened.
+        [280, "transform: translate(0, 0); animation-timing-function: ease-in;"],
+        [450, "transform: translate(-7px, -1px);"],
+        [590, "transform: translate(-16px, 0); animation-timing-function: ease-out;"],
+        // Left target: pupil centre (20, -12) in the rotated eye.
+        [690, "transform: translate(-19px, 1px);"],
+        [755, "transform: translate(-19px, 1px); animation-timing-function: ease-in;"],
+        [880, "transform: translate(-14px, 7px);"],
+        [1030, "transform: translate(-4px, 12px);"],
+        [1180, "transform: translate(7px, 16px); animation-timing-function: ease-out;"],
+        // Right target: pupil centre (50, 4) in the rotated eye.
+        [1280, "transform: translate(11px, 17px);"],
+        [1340, "transform: translate(11px, 17px); animation-timing-function: ease-in;"],
+        [1460, "transform: translate(10px, 9px);"],
+        [1590, "transform: translate(6px, 3px); animation-timing-function: ease-out;"],
+        [1730, "transform: translate(0, 0);"],
         [motionDuration, "transform: translate(0, 0);"],
       ]),
     ].join("\n");
